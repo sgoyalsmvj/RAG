@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.env
+index/
+docs/
+logs/
+evals/retrieval_results.json

@@ -1,0 +1,356 @@
+[
+  {
+    "id": 1,
+    "source": "dedup",
+    "question": "What problem does the secure data deduplication paper address?",
+    "answer": "Security and efficiency issues in client-side data deduplication for cloud storage: collusive authentication attacks, offline brute force attacks, duplicate-faking attacks, and weak ownership management and data sharing.",
+    "evidence": [
+      "existing client-side deduplication schemes suffer from several"
+    ],
+    "chunks": [
+      "dedup#2"
+    ]
+  },
+  {
+    "id": 2,
+    "source": "dedup",
+    "question": "Who are the authors of the Secure Data Deduplication in Cloud paper?",
+    "answer": "Akshat Gupta, Saurabh Goyal, Sushant Malik and Yash Hissaria.",
+    "evidence": [
+      "Akshat Gupta, Saurabh Goyal"
+    ],
+    "chunks": [
+      "dedup#0"
+    ]
+  },
+  {
+    "id": 3,
+    "source": "dedup",
+    "question": "Which encryption does the deduplication scheme use to randomize file tags and ownership proofs?",
+    "answer": "Lifted ElGamal encryption.",
+    "evidence": [
+      "lifted ElGamal encryption to randomize file tags"
+    ],
+    "chunks": [
+      "dedup#3",
+      "dedup#24"
+    ]
+  },
+  {
+    "id": 4,
+    "source": "dedup",
+    "question": "How does the deduplication scheme defend against duplicate-faking attacks?",
+    "answer": "It stores data according to two file tags.",
+    "evidence": [
+      "two file tags to resist duplicate-faking attacks",
+      "based on two file tags to defend against duplicate-faking attacks"
+    ],
+    "chunks": [
+      "dedup#0",
+      "dedup#24"
+    ]
+  },
+  {
+    "id": 5,
+    "source": "dedup",
+    "question": "What limitation of Jiang et al.'s KEK tree approach does the paper point out?",
+    "answer": "A fixed user-space, which limits availability and scalability during drastic ownership changes.",
+    "evidence": [
+      "limitation exists in fixed user-space"
+    ],
+    "chunks": [
+      "dedup#14"
+    ]
+  },
+  {
+    "id": 6,
+    "source": "dedup",
+    "question": "Who first introduced Proof-of-Ownership, and with what structure?",
+    "answer": "Halevi et al., using a Merkle Hash Tree.",
+    "evidence": [
+      "PoW utilizing a Merkle Hash Tree"
+    ],
+    "chunks": [
+      "dedup#8"
+    ]
+  },
+  {
+    "id": 7,
+    "source": "dedup",
+    "question": "Which hardness assumption is the security of lifted ElGamal based on?",
+    "answer": "The Discrete Logarithm Problem (DLP).",
+    "evidence": [
+      "hardness of the Discrete Logarithm Problem (DLP)"
+    ],
+    "chunks": [
+      "dedup#16"
+    ]
+  },
+  {
+    "id": 8,
+    "source": "dedup",
+    "question": "In lifted ElGamal, what is the ciphertext for a message m?",
+    "answer": "(g^y, g^m h^y), where y is random and h = g^x is the public key.",
+    "evidence": [
+      "resulting in the ciphertext (gy, gmhy)"
+    ],
+    "chunks": [
+      "dedup#16"
+    ]
+  },
+  {
+    "id": 9,
+    "source": "dedup",
+    "question": "In a static KEK tree, what do the nodes and leaves represent?",
+    "answer": "Nodes are KEK encryption keys and leaves are individual users.",
+    "evidence": [
+      "nodes symbolize KEK encryption keys, while leaves correspond to individual users"
+    ],
+    "chunks": [
+      "dedup#18"
+    ]
+  },
+  {
+    "id": 10,
+    "source": "dedup",
+    "question": "What two types of adversaries does the deduplication paper consider?",
+    "answer": "Outside adversaries who try to learn file knowledge from interactions, and an inside honest-but-curious cloud server.",
+    "evidence": [
+      "Inside adversary is honest-but-curious cloud server"
+    ],
+    "chunks": [
+      "dedup#22"
+    ]
+  },
+  {
+    "id": 11,
+    "source": "dedup",
+    "question": "What are the four security requirements of the deduplication protocol?",
+    "answer": "Privacy, integrity, forward and backward secrecy, and resilience against collusive authentication and offline brute force attacks.",
+    "evidence": [
+      "Resilience Against CAA and Offline Brute Force"
+    ],
+    "chunks": [
+      "dedup#23"
+    ]
+  },
+  {
+    "id": 12,
+    "source": "dedup",
+    "question": "Who generates the secondary file tag during initial upload, and how?",
+    "answer": "The cloud server, by applying a hash function H to the encrypted file FC.",
+    "evidence": [
+      "the CS generates the secondary tag (Fti,2)"
+    ],
+    "chunks": [
+      "dedup#26",
+      "dedup#27"
+    ]
+  },
+  {
+    "id": 13,
+    "source": "dedup",
+    "question": "What happens to the file when an owner is added or revoked?",
+    "answer": "The file is re-encrypted with a new random key, the KEK tree is updated, and new keys are distributed to valid owners.",
+    "evidence": [
+      "re-encrypting the file content (FCi) with a new random key"
+    ],
+    "chunks": [
+      "dedup#28"
+    ]
+  },
+  {
+    "id": 14,
+    "source": "dedup",
+    "question": "How does an owner share data with a data receiver?",
+    "answer": "The owner replaces their leaf node in the KEK tree with the receiver's public key and issues a sharing identifier (DSI) that hides the file tag and encryption key.",
+    "evidence": [
+      "replace their leaf node in the KEK tree with the receiver"
+    ],
+    "chunks": [
+      "dedup#30"
+    ]
+  },
+  {
+    "id": 15,
+    "source": "dedup",
+    "question": "How can users verify the integrity of their outsourced data?",
+    "answer": "By checking that H(FC) equals the secondary file tag Ft,2.",
+    "evidence": [
+      "by checking if H(FC"
+    ],
+    "chunks": [
+      "dedup#33"
+    ]
+  },
+  {
+    "id": 16,
+    "source": "dedup",
+    "question": "How did computation costs and storage scale with file size in the experiments?",
+    "answer": "Linearly.",
+    "evidence": [
+      "linear scaling of computation costs and storage requirements"
+    ],
+    "chunks": [
+      "dedup#37"
+    ]
+  },
+  {
+    "id": 17,
+    "source": "battery",
+    "question": "Which microcontroller was used for on-board SoH estimation?",
+    "answer": "The STM32 H7 series, with dual core and moderate power consumption.",
+    "evidence": [
+      "STM32 H7 series micro-controller"
+    ],
+    "chunks": [
+      "battery#18"
+    ]
+  },
+  {
+    "id": 18,
+    "source": "battery",
+    "question": "Which machine learning model was finally selected for deployment on the board?",
+    "answer": "Gradient Boosting Regressor.",
+    "evidence": [
+      "Gradient Boost Regressor comes out to be the most effective"
+    ],
+    "chunks": [
+      "battery#19"
+    ]
+  },
+  {
+    "id": 19,
+    "source": "battery",
+    "question": "What tool was used to convert the ML model for the STM32?",
+    "answer": "The EmLearn converter kit from GitHub, which turns the model into a .h file built in the STM IDE.",
+    "evidence": [
+      "EmLearn converter kit"
+    ],
+    "chunks": [
+      "battery#19"
+    ]
+  },
+  {
+    "id": 20,
+    "source": "battery",
+    "question": "Which module provides WiFi and Bluetooth connectivity to the STM board?",
+    "answer": "The ESP32 module.",
+    "evidence": [
+      "ESP 32 module for enabling WiFi"
+    ],
+    "chunks": [
+      "battery#20"
+    ]
+  },
+  {
+    "id": 21,
+    "source": "battery",
+    "question": "Which cloud services and databases does the battery prototype use?",
+    "answer": "AWS, Amazon S3, Amazon RDS and a PostgreSQL database.",
+    "evidence": [
+      "Amazon S3, Amazon RDS and PostgresQL Database"
+    ],
+    "chunks": [
+      "battery#20",
+      "battery#21"
+    ]
+  },
+  {
+    "id": 22,
+    "source": "battery",
+    "question": "What SoH and remaining capacity qualify a battery for Tier 1 stationary energy storage?",
+    "answer": "SoH between 75 and 85 and remaining capacity greater than 80.",
+    "evidence": [
+      "remaining capacity greater than 80"
+    ],
+    "chunks": [
+      "battery#7"
+    ]
+  },
+  {
+    "id": 23,
+    "source": "battery",
+    "question": "What happens to batteries with SoH below 60?",
+    "answer": "They fall into Tier 3 and go to material recovery, recycling materials such as lithium and cobalt.",
+    "evidence": [
+      "Batteries with SoH values below 60"
+    ],
+    "chunks": [
+      "battery#9"
+    ]
+  },
+  {
+    "id": 24,
+    "source": "battery",
+    "question": "Why is BMS data less suitable than EIS for assessing end-of-life batteries?",
+    "answer": "BMS data extraction needs stressful charge/discharge cycles, sensors may be unreliable, it lacks historical insight, and proprietary software may be needed.",
+    "evidence": [
+      "induce more stress in the battery"
+    ],
+    "chunks": [
+      "battery#11"
+    ]
+  },
+  {
+    "id": 25,
+    "source": "battery",
+    "question": "Which process does the 10 Hz to 1 kHz EIS frequency range probe?",
+    "answer": "Charge transfer resistance; higher resistance means hindered electron transfer and lower SoH.",
+    "evidence": [
+      "10-1kHz Charge transfer resistance"
+    ],
+    "chunks": [
+      "battery#13",
+      "battery#14"
+    ]
+  },
+  {
+    "id": 26,
+    "source": "battery",
+    "question": "Which three algorithms were shortlisted after the initial model evaluation?",
+    "answer": "Linear Regression, Random Forest Regression and Gradient Boosting Regression.",
+    "evidence": [
+      "This evaluation led us to focus on three"
+    ],
+    "chunks": [
+      "battery#17"
+    ]
+  },
+  {
+    "id": 27,
+    "source": "battery",
+    "question": "By how much can repurposing reduce the carbon footprint of battery manufacturing?",
+    "answer": "Up to 70 (percent), according to studies cited in the paper.",
+    "evidence": [
+      "slashes this burden by up to 70"
+    ],
+    "chunks": [
+      "battery#4"
+    ]
+  },
+  {
+    "id": 28,
+    "source": "none",
+    "question": "What dataset size was used to train the SoH model?",
+    "answer": "UNANSWERABLE: the documents do not say.",
+    "evidence": [],
+    "chunks": []
+  },
+  {
+    "id": 29,
+    "source": "none",
+    "question": "What is the capital of France?",
+    "answer": "UNANSWERABLE: not in the documents, the system should say it doesn't know.",
+    "evidence": [],
+    "chunks": []
+  },
+  {
+    "id": 30,
+    "source": "none",
+    "question": "What storage overhead in megabytes does the deduplication scheme add?",
+    "answer": "UNANSWERABLE: the documents give no figures.",
+    "evidence": [],
+    "chunks": []
+  }
+]
